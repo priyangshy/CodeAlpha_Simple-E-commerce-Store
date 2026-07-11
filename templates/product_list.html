@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="hero">
+    <h2>Our Featured Products</h2>
+    <p>Handpicked items just for you.</p>
+  </section>
+  <div class="products">
+  {% for product in products %}
+    <div class="product">
+      {% if product.image_url %}
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+      {% else %}
+        <img src="/static/images/{{ product.slug }}.svg" alt="{{ product.name }}">
+      {% endif %}
+      <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+      <p>{{ product.description|truncatechars:120 }}</p>
+      <div class="actions">
+        <div class="price">${{ product.price }}</div>
+        <form method="post" action="/cart/add/{{ product.id }}/">
+          {% csrf_token %}
+          <input type="hidden" name="quantity" value="1">
+          <button class="btn btn-primary" type="submit">Add to cart</button>
+        </form>
+      </div>
+    </div>
+  {% empty %}
+    <p>No products yet.</p>
+  {% endfor %}
+  </div>
+{% endblock %}

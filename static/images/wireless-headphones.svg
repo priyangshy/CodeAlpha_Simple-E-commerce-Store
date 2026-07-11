@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <path d="M200 280 q0 -80 120 -80 q60 0 80 18 q20 -18 80 -18 q120 0 120 80 v60 q0 60 -40 60 h-520 q-40 0 -40 -60 z" fill="#111827"/>
+  <text x="50%" y="520" font-size="38" fill="#374151" text-anchor="middle" font-family="Arial">Wireless Headphones</text>
+</svg>
